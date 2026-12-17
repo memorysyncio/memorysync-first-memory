@@ -5,7 +5,10 @@ from memorysync import MemorySyncClient
 with MemorySyncClient(
     api_key=os.environ["MEMORYSYNC_KEY"],
     base_url=os.getenv("MEMORYSYNC_BASE_URL", "https://api.memorysync.io"),
-    project_id=os.environ["MEMORYSYNC_PROJECT_ID"],
+    # A key created in the dashboard while a project is selected is already
+    # locked to that project. Set MEMORYSYNC_PROJECT_ID only for an
+    # organization-wide key. Copy the ID from the project menu in the header.
+    project_id=os.environ.get("MEMORYSYNC_PROJECT_ID") or None,
     end_user_id="starter-user",
 ) as client:
     memory = client.add("The user prefers concise responses.", source="starter")

@@ -1,13 +1,14 @@
 {
   "name": "memorysync-first-memory-starter",
-  "version": "1.0.1",
+  "version": "1.0.5",
   "private": true,
   "type": "module",
   "scripts": {
+    "check": "node --check javascript.mjs",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "memorysync-sdk": "1.0.2"
+    "memorysync-sdk": "1.12.0"
   },
   "devDependencies": {
     "@types/node": "20.14.10",

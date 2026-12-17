@@ -6,13 +6,14 @@ MemorySync is closed-source software. This repository does not publish or licens
 
 ## Prerequisites
 
-Create a MemorySync project and a server-side API key, then set:
+Create a MemorySync account, select a project in the dashboard header, and create a server-side API key while that project is selected. The key is locked to the project, so the examples do not need a project ID. Set:
 
 ```text
 MEMORYSYNC_KEY=<server-side API key>
-MEMORYSYNC_PROJECT_ID=<project id>
 MEMORYSYNC_BASE_URL=https://api.memorysync.io
 ```
+
+Set `MEMORYSYNC_PROJECT_ID` only when the key is organization-wide. Copy the ID from the project menu in the dashboard header. It looks like `proj_` followed by 16 hexadecimal characters. A project-locked key rejects a different ID.
 
 Keep API keys on the server and out of source control. The examples use `starter-user` as a synthetic end-user ID; replace it with a stable, non-sensitive identifier from your application.
 
@@ -24,6 +25,14 @@ python -m venv .venv
 .venv\Scripts\python python.py
 ```
 
+## Node.js
+
+```cmd
+node --check javascript.mjs
+```
+
+`javascript.mjs` is plain JavaScript for Node.js 18 or newer. It uses `import` and top-level `await`, which Node runs from an `.mjs` file. Install `memorysync-sdk` before running it against the API.
+
 ## TypeScript
 
 ```cmd
@@ -31,7 +40,7 @@ npm ci
 npm run type-check
 ```
 
-`typescript.ts` is intended for a Node.js 18+ application. Dependencies are pinned in the lockfile.
+`typescript.ts` is the same flow with TypeScript syntax. Dependencies are pinned in the lockfile. Type-check it; do not paste it into a `.js` file.
 
 ## cURL on Windows
 
