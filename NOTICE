@@ -1,6 +1,6 @@
 MemorySync first-memory reference examples
-Copyright (c) 2026 MemorySync. All rights reserved.
+Copyright (c) 2026 MemorySync
 
-This public repository contains integration examples only. It does not publish or license the MemorySync platform, backend, service implementation, infrastructure, proprietary source code, or SDK source code.
+The examples in this repository are released under the MIT license. See LICENSE.
 
-Use of MemorySync services and released SDK packages is subject to the applicable MemorySync terms: https://memorysync.io/legal/terms
+The license covers this repository only. MemorySync itself is a managed service, and using it is subject to the MemorySync terms: https://memorysync.io/legal/terms

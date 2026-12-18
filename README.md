@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://pypi.org/project/memorysync/"><img src="https://img.shields.io/pypi/v/memorysync?label=pypi&color=black" alt="PyPI version"></a>
   <a href="https://www.npmjs.com/package/memorysync-sdk"><img src="https://img.shields.io/npm/v/memorysync-sdk?label=npm&color=black" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -110,3 +111,7 @@ Every example uses `starter-user` as the end-user ID. In your app, use a stable,
 ## Contributing
 
 Issues and pull requests are welcome. See the [contributing guide](https://github.com/memorysyncio/.github/blob/main/CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)

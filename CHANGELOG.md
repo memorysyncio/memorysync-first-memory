@@ -7,6 +7,7 @@ Notable changes to these reference examples are listed here. Dates use ISO 8601.
 - Updated the SDK pins to `memorysync==1.12.0` and `memorysync-sdk` 1.12.0, the
   current releases on PyPI and npm. Neither release changes `add()` or `query()`,
   which are the only calls these examples make.
+- Added the MIT license.
 
 ## 1.0.4 — 2026-11-24
 

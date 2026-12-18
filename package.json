@@ -2,6 +2,7 @@
   "name": "memorysync-first-memory-starter",
   "version": "1.0.5",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "check": "node --check javascript.mjs",
