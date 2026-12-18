@@ -1,55 +1,112 @@
-# MemorySync first-memory examples
+<p align="center">
+  <a href="https://memorysync.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/memorysyncio/.github/main/assets/logo-mark-white.png">
+      <img src="https://raw.githubusercontent.com/memorysyncio/.github/main/assets/logo-mark-black.png" alt="MemorySync" height="44">
+    </picture>
+  </a>
+</p>
 
-Public reference examples for storing and querying one memory with cURL, Python, or TypeScript.
+<h1 align="center">Your first memory with MemorySync</h1>
 
-MemorySync is closed-source software. This repository does not publish or license the MemorySync platform, service implementation, backend, infrastructure, or SDK source code. It contains only small integration examples that use the documented public API and released SDK packages.
+<p align="center"><b>Store a memory and recall it in Python, TypeScript, JavaScript or cURL.</b></p>
 
-## Prerequisites
+<p align="center">
+  <a href="https://pypi.org/project/memorysync/"><img src="https://img.shields.io/pypi/v/memorysync?label=pypi&color=black" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/memorysync-sdk"><img src="https://img.shields.io/npm/v/memorysync-sdk?label=npm&color=black" alt="npm version"></a>
+</p>
 
-Create a MemorySync account, select a project in the dashboard header, and create a server-side API key while that project is selected. The key is locked to the project, so the examples do not need a project ID. Set:
+<p align="center">
+  <a href="https://docs.memorysync.io/first-memory">Documentation</a> ·
+  <a href="https://memorysync.io">Website</a> ·
+  <a href="https://x.com/memorysyncio">X</a>
+</p>
 
-```text
-MEMORYSYNC_KEY=<server-side API key>
-MEMORYSYNC_BASE_URL=https://api.memorysync.io
+The smallest working MemorySync integration: add one memory for an end user, then query it back by meaning. Each example is one short file. The Python and Node.js ones use the published SDKs, `memorysync` on PyPI and `memorysync-sdk` on npm.
+
+MemorySync's memory engine runs as a managed service. This repository holds the official quickstart examples for it.
+
+## Install
+
+```bash
+git clone https://github.com/memorysyncio/memorysync-first-memory
+cd memorysync-first-memory
+pip install -r requirements.txt    # Python 3.9 or newer
+npm ci                             # or Node.js 18 or newer
 ```
 
-Set `MEMORYSYNC_PROJECT_ID` only when the key is organization-wide. Copy the ID from the project menu in the dashboard header. It looks like `proj_` followed by 16 hexadecimal characters. A project-locked key rejects a different ID.
+Create an API key in the [dashboard](https://app.memorysync.io/dashboard) while a project is selected. That key is locked to the project, so the examples need no project ID.
 
-Keep API keys on the server and out of source control. The examples use `starter-user` as a synthetic end-user ID; replace it with a stable, non-sensitive identifier from your application.
-
-## Python
-
-```cmd
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python python.py
+```bash
+export MEMORYSYNC_KEY=ms_...
 ```
 
-## Node.js
+On Windows, use `set MEMORYSYNC_KEY=ms_...` in cmd or `$env:MEMORYSYNC_KEY = "ms_..."` in PowerShell.
 
-```cmd
-node --check javascript.mjs
+## Try it
+
+```bash
+python python.py    # or: node javascript.mjs
 ```
 
-`javascript.mjs` is plain JavaScript for Node.js 18 or newer. It uses `import` and top-level `await`, which Node runs from an `.mjs` file. Install `memorysync-sdk` before running it against the API.
+The script stores one fact, "The user prefers concise responses.", then asks "How should I respond to this user?" The question never mentions conciseness. MemorySync matches by meaning, so the query can still find the fact.
+
+It prints both results:
+
+- `add` returns the stored memory, or a skipped result when no new memory was created.
+- `query` returns a list of matching memories. If yours is empty, see [what to check](https://docs.memorysync.io/how-it-works/retrieve-memory#troubleshoot).
 
 ## TypeScript
 
-```cmd
-npm ci
+[`typescript.ts`](typescript.ts) is the same flow with types. Check it against the SDK with:
+
+```bash
 npm run type-check
 ```
 
-`typescript.ts` is the same flow with TypeScript syntax. Dependencies are pinned in the lockfile. Type-check it; do not paste it into a `.js` file.
+## cURL
 
-## cURL on Windows
+```bash
+curl -X POST https://api.memorysync.io/memory/add \
+  -H "X-API-Key: $MEMORYSYNC_KEY" \
+  -H "X-End-User-ID: starter-user" \
+  -H "Content-Type: application/json" \
+  -d '{"text":"The user prefers concise responses.","source":"starter"}'
 
-```cmd
-first-memory.cmd
+curl -X POST https://api.memorysync.io/memory/query \
+  -H "X-API-Key: $MEMORYSYNC_KEY" \
+  -H "X-End-User-ID: starter-user" \
+  -H "Content-Type: application/json" \
+  -d '{"query":"How should I respond to this user?","k":5}'
 ```
 
-The add call returns a stored-memory or skipped result. The query call returns matching memories. See the [first-memory guide](https://docs.memorysync.io/first-memory), [authentication guide](https://docs.memorysync.io/api/authentication), and [production checklist](https://docs.memorysync.io/production/checklist).
+On Windows, run `first-memory.cmd`. It makes the same two calls and also needs `MEMORYSYNC_PROJECT_ID`.
 
-## Support and use
+## Configuration
 
-This is a maintained reference repository, not an open-source project, and external contributions are not accepted. For help, see `SUPPORT.md`. Report vulnerabilities only through the private route in `SECURITY.md`. Use of MemorySync remains subject to the [MemorySync Terms](https://memorysync.io/legal/terms).
+| Variable | Default | Description |
+| --- | --- | --- |
+| `MEMORYSYNC_KEY` | none | Required. A server-side API key. Keep it out of source control. |
+| `MEMORYSYNC_PROJECT_ID` | none | Only for an organization-wide key. Copy it from the project menu in the dashboard header (`proj_` plus 16 hex characters). `first-memory.cmd` always requires it. |
+| `MEMORYSYNC_BASE_URL` | `https://api.memorysync.io` | API base URL. |
+
+Every example uses `starter-user` as the end-user ID. In your app, use a stable, non-sensitive ID for each of your users.
+
+## Files
+
+| File | What it shows |
+| --- | --- |
+| [`python.py`](python.py) | The Python SDK, `memorysync` |
+| [`javascript.mjs`](javascript.mjs) | The Node.js SDK, `memorysync-sdk` |
+| [`typescript.ts`](typescript.ts) | The Node.js SDK in TypeScript |
+| [`first-memory.cmd`](first-memory.cmd) | The REST API with cURL, for Windows |
+
+## Documentation and support
+
+- Guides: [Your first memory](https://docs.memorysync.io/first-memory), [Quickstart](https://docs.memorysync.io/quickstart), [Authentication](https://docs.memorysync.io/api/authentication), [Production checklist](https://docs.memorysync.io/production/checklist)
+- Bugs and requests: [GitHub issues](https://github.com/memorysyncio/memorysync-first-memory/issues)
+- Email: [rafay@memorysync.io](mailto:rafay@memorysync.io)
+
+## Contributing
+
+Issues and pull requests are welcome. See the [contributing guide](https://github.com/memorysyncio/.github/blob/main/CONTRIBUTING.md).
