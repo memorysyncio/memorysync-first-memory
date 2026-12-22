@@ -1,0 +1,2 @@
+# The Windows launcher is not one of the languages of the examples
+*.cmd linguist-detectable=false
